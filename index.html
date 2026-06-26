@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO Meta Tags -->
+  <title>BRAHM AI Agents - Multilingual AI Calling & Lead Automation Platform</title>
+  <meta name="description" content="BRAHM AI Agents is a premium business platform for creating multilingual, role-specific phone agents. Automate customer support, capture leads, and manage conversations with human-like voice AI.">
+  <meta name="keywords" content="AI Phone Agents, Voice AI, Lead Capture, Multilingual CRM, BRAHM AI">
+  <meta name="author" content="BRAHM AI">
+  
+  <!-- Fonts & Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand-section">
+        <div class="brand-logo">B</div>
+        <div class="brand-name-container">
+          <span class="brand-name">BRAHM AI</span>
+          <span class="brand-tagline">Agents Platform</span>
+        </div>
+      </div>
+      
+      <nav class="nav-links">
+        <div class="nav-item active" id="nav-dashboard" role="button" tabindex="0">
+          <i class="fa-solid fa-chart-pie"></i>
+          <span>Dashboard</span>
+        </div>
+        <div class="nav-item" id="nav-builder" role="button" tabindex="0">
+          <i class="fa-solid fa-robot"></i>
+          <span>Agent Builder</span>
+        </div>
+        <div class="nav-item" id="nav-leads" role="button" tabindex="0">
+          <i class="fa-solid fa-users-viewfinder"></i>
+          <span>Leads & CRM</span>
+        </div>
+        <div class="nav-item" id="nav-sandbox" role="button" tabindex="0">
+          <i class="fa-solid fa-circle-play"></i>
+          <span>Test Sandbox</span>
+        </div>
+        <div class="nav-item" id="nav-billing" role="button" tabindex="0">
+          <i class="fa-solid fa-credit-card"></i>
+          <span>Billing & Usage</span>
+        </div>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <div class="user-status">
+          <div class="user-avatar">AD</div>
+          <div class="user-info">
+            <span class="user-name">Admin Workspace</span>
+            <span class="user-role">SaaS Plan Pro</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+    
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Top Bar Header -->
+      <header class="top-bar">
+        <div class="page-title">
+          <h1 id="main-heading">System Overview</h1>
+        </div>
+        <div class="top-bar-actions">
+          <div class="quick-stats">
+            <div class="quick-stat-pill">
+              <i class="fa-solid fa-heartbeat"></i>
+              System: <span>Active</span>
+            </div>
+            <div class="quick-stat-pill">
+              <i class="fa-solid fa-phone-volume"></i>
+              API Status: <span>99.9%</span>
+            </div>
+          </div>
+          <button class="action-btn" id="btn-create-agent-header">
+            <i class="fa-solid fa-plus"></i> Create Agent
+          </button>
+        </div>
+      </header>
+      
+      <!-- Content Pages Container -->
+      <div class="content-body">
+        
+        <!-- ==================== DASHBOARD PANEL ==================== -->
+        <section class="tab-panel active" id="panel-dashboard">
+          <!-- Stats Widgets Grid -->
+          <div class="stats-grid">
+            <div class="glass-card stat-card">
+              <div class="stat-icon"><i class="fa-solid fa-phone"></i></div>
+              <div class="stat-info">
+                <span class="stat-value" id="stat-total-calls">124</span>
+                <span class="stat-label">Calls Handled</span>
+              </div>
+            </div>
+            <div class="glass-card stat-card">
+              <div class="stat-icon"><i class="fa-solid fa-user-check"></i></div>
+              <div class="stat-info">
+                <span class="stat-value" id="stat-total-leads">42</span>
+                <span class="stat-label">Leads Captured</span>
+              </div>
+            </div>
+            <div class="glass-card stat-card">
+              <div class="stat-icon"><i class="fa-solid fa-clock"></i></div>
+              <div class="stat-info">
+                <span class="stat-value" id="stat-talk-time">384m</span>
+                <span class="stat-label">Total Talk Time</span>
+              </div>
+            </div>
+            <div class="glass-card stat-card">
+              <div class="stat-icon"><i class="fa-solid fa-percent"></i></div>
+              <div class="stat-info">
+                <span class="stat-value" id="stat-conv-rate">33.8%</span>
+                <span class="stat-label">Conversion Rate</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Split Layout (Recent Leads & Activity) -->
+          <div class="dashboard-split">
+            <div class="glass-card">
+              <div class="section-header">
+                <h2>Recent Captured Leads</h2>
+                <a href="#" class="header-link" id="link-view-all-leads">View All CRM</a>
+              </div>
+              <div class="leads-table-container">
+                <table class="leads-table">
+                  <thead>
+                    <tr>
+                      <th>Customer</th>
+                      <th>Agent Role</th>
+                      <th>Service Interest</th>
+                      <th>Sentiment</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dashboard-leads-body">
+                    <!-- Dynamic Rows Loaded Here -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            
+            <div class="glass-card">
+              <div class="section-header">
+                <h2>Platform Activity Log</h2>
+              </div>
+              <div class="activity-feed" id="activity-feed-container">
+                <!-- Dynamic Activity Feeds Loaded Here -->
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- ==================== AGENT BUILDER PANEL ==================== -->
+        <section class="tab-panel" id="panel-builder">
+          <div class="builder-layout">
+            <div class="glass-card">
+              <!-- Steps Navbar -->
+              <div class="builder-steps-indicator">
+                <div class="step-indicator active" id="step-ind-1" data-step="1">
+                  <span class="step-num">1</span>
+                  <span>Profile</span>
+                </div>
+                <div class="step-indicator" id="step-ind-2" data-step="2">
+                  <span class="step-num">2</span>
+                  <span>Persona & FAQs</span>
+                </div>
+                <div class="step-indicator" id="step-ind-3" data-step="3">
+                  <span class="step-num">3</span>
+                  <span>Lead Goals</span>
+                </div>
+              </div>
+              
+              <!-- Form Panels -->
+              <form id="agent-builder-form" onsubmit="return false;">
+                
+                <!-- STEP 1: Profile -->
+                <div class="step-panel active" id="step-panel-1">
+                  <div class="form-group">
+                    <label for="agent-name">Agent Name</label>
+                    <input type="text" id="agent-name" class="form-control" placeholder="e.g., Sarah, Dr. Rahul's Assistant" required>
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="agent-industry">Industry Type</label>
+                      <select id="agent-industry" class="form-control">
+                        <option value="Healthcare">Healthcare & Clinic</option>
+                        <option value="Real Estate">Real Estate</option>
+                        <option value="Education">Education & Coaching</option>
+                        <option value="Restaurant">Restaurant & Food</option>
+                        <option value="Services">Service & Professional</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label for="agent-language">Primary Language</label>
+                      <select id="agent-language" class="form-control">
+                        <option value="English">English (US/UK)</option>
+                        <option value="Hindi">Hindi (Indian Accented)</option>
+                        <option value="Spanish">Spanish</option>
+                        <option value="Multilingual">Multilingual Fallback</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="agent-voice">Voice Engine Accent</label>
+                    <select id="agent-voice" class="form-control">
+                      <option value="Female Elegant">Female Elegant (Neural)</option>
+                      <option value="Female Warm">Female Warm (Neural)</option>
+                      <option value="Male Professional">Male Professional (Neural)</option>
+                      <option value="Male Friendly">Male Friendly (Neural)</option>
+                    </select>
+                  </div>
+                </div>
+                
+                <!-- STEP 2: Persona & FAQs -->
+                <div class="step-panel" id="step-panel-2">
+                  <div class="form-group">
+                    <label for="agent-role">Agent Business Role & Context</label>
+                    <textarea id="agent-role" class="form-control" rows="4" placeholder="Describe the role. E.g., 'You are a warm receptionist for DentalCare Clinic. Your goal is to answer FAQs about treatments and schedule dental cleanings...'" required></textarea>
+                  </div>
+                  <div class="form-group">
+                    <label for="agent-faqs">Business Services & Knowledge Base FAQs</label>
+                    <textarea id="agent-faqs" class="form-control" rows="4" placeholder="Add information that the agent knows. E.g.:&#10;- Open hours: 9 AM - 6 PM&#10;- Clinic location: Suite 402, Medical Center&#10;- Consultation cost: $50" required></textarea>
+                  </div>
+                </div>
+                
+                <!-- STEP 3: Lead Goals -->
+                <div class="step-panel" id="step-panel-3">
+                  <div class="form-group">
+                    <label for="agent-lead-goals">Lead Capture Fields & Action Rules</label>
+                    <textarea id="agent-lead-goals" class="form-control" rows="3" placeholder="Specify what details to collect. E.g.:&#10;1. Customer Name&#10;2. Preferred Appointment Date & Time&#10;3. Specific Dental Treatment of interest"></textarea>
+                  </div>
+                  <div class="form-group">
+                    <label for="agent-fallback">Fallback Actions & Handoff Rule</label>
+                    <input type="text" id="agent-fallback" class="form-control" placeholder="e.g., Transfer call to main desk at (555) 019-2834 if customer complains">
+                  </div>
+                  <div class="form-group">
+                    <label for="agent-tone">Speech Tone & Interaction Style</label>
+                    <select id="agent-tone" class="form-control">
+                      <option value="Empathetic & Warm">Empathetic & Warm (Recommended for Clinics)</option>
+                      <option value="Professional & Direct">Professional & Direct (Recommended for Real Estate)</option>
+                      <option value="Energetic & Sales-oriented">Energetic & Sales-oriented</option>
+                    </select>
+                  </div>
+                </div>
+                
+                <!-- Step Navigation Footer -->
+                <div class="builder-navigation">
+                  <button type="button" class="btn-secondary" id="btn-builder-prev" style="visibility: hidden;">
+                    <i class="fa-solid fa-arrow-left"></i> Previous
+                  </button>
+                  <button type="button" class="action-btn" id="btn-builder-next">
+                    Next <i class="fa-solid fa-arrow-right"></i>
+                  </button>
+                </div>
+                
+              </form>
+            </div>
+            
+            <!-- Side Preview -->
+            <div class="agent-preview-container">
+              <div class="glass-card agent-preview-card">
+                <div class="preview-avatar" id="agent-preview-avatar">🤖</div>
+                <div class="preview-status"></div>
+                <h3 class="preview-name" id="agent-preview-name">New Agent</h3>
+                <span class="preview-role" id="agent-preview-role">Healthcare Representative</span>
+                
+                <div class="preview-details">
+                  <div class="preview-detail-item">
+                    <span class="preview-detail-label">Language:</span>
+                    <span class="preview-detail-val" id="agent-preview-lang">English</span>
+                  </div>
+                  <div class="preview-detail-item">
+                    <span class="preview-detail-label">Voice Accent:</span>
+                    <span class="preview-detail-val" id="agent-preview-voice">Female Elegant</span>
+                  </div>
+                  <div class="preview-detail-item">
+                    <span class="preview-detail-label">Tone:</span>
+                    <span class="preview-detail-val" id="agent-preview-tone">Empathetic & Warm</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="glass-card">
+                <h3 style="font-size: 0.95rem; margin-bottom: 8px; font-family: var(--font-display);">Quick Tips</h3>
+                <p style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.5;">Provide a highly role-specific description in Phase 2 to ensure the conversational agent remains professional and answers customer questions accurately.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- ==================== LEADS & CRM PANEL ==================== -->
+        <section class="tab-panel" id="panel-leads">
+          <div class="glass-card">
+            <div class="section-header">
+              <h2>Captured Customer Leads (CRM View)</h2>
+            </div>
+            
+            <div class="crm-controls">
+              <input type="text" id="crm-search-input" class="form-control crm-search" placeholder="Search by name, phone or service interest...">
+              <select id="crm-filter-status" class="form-control">
+                <option value="all">All Statuses</option>
+                <option value="New">New</option>
+                <option value="Contacted">Contacted</option>
+                <option value="Qualified">Qualified</option>
+              </select>
+            </div>
+            
+            <div class="leads-table-container">
+              <table class="leads-table">
+                <thead>
+                  <tr>
+                    <th>Customer Name</th>
+                    <th>Phone</th>
+                    <th>Agent / Industry</th>
+                    <th>Service Interest</th>
+                    <th>Sentiment</th>
+                    <th>Status</th>
+                    <th>Captured Time</th>
+                    <th>Conversation Details</th>
+                  </tr>
+                </thead>
+                <tbody id="crm-leads-body">
+                  <!-- Dynamic CRM rows -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+        
+        <!-- ==================== SANDBOX SIMULATOR PANEL ==================== -->
+        <section class="tab-panel" id="panel-sandbox">
+          <div class="sandbox-grid">
+            <!-- Selector Column -->
+            <div class="glass-card sim-sidebar">
+              <h3 style="font-size: 0.9rem; font-family: var(--font-display); text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px;">1. Select Active Agent</h3>
+              <div id="sim-agent-list" style="display: flex; flex-direction: column; gap: 10px;">
+                <!-- Dynamic active agent options loaded here -->
+              </div>
+              
+              <div class="glass-card" style="margin-top: auto; padding: 16px;">
+                <h4 style="font-size: 0.8rem; font-family: var(--font-display); color: var(--accent-cyan); margin-bottom: 4px;">Sandbox Environment</h4>
+                <p style="font-size: 0.75rem; color: var(--text-muted); line-height: 1.4;">Test call scripts, language handling, and intent capturing logic without spending live voice credits.</p>
+              </div>
+            </div>
+            
+            <!-- Simulation Column -->
+            <div class="glass-card sim-window">
+              <div class="sim-header">
+                <div class="sim-active-agent">
+                  <div class="sim-status-dot" id="sim-indicator"></div>
+                  <span id="sim-active-agent-name" style="font-weight: 600; font-size: 0.95rem;">No Call Active</span>
+                </div>
+                <div class="sim-call-duration" id="sim-call-timer">00:00</div>
+              </div>
+              
+              <div class="sim-body">
+                <!-- Visualizer -->
+                <div class="visualizer-container">
+                  <div class="visualizer-ring" id="voice-ring">
+                    <div class="visualizer-avatar" id="voice-avatar">🤖</div>
+                  </div>
+                  
+                  <div class="soundwave">
+                    <div class="soundwave-bar"></div>
+                    <div class="soundwave-bar"></div>
+                    <div class="soundwave-bar"></div>
+                    <div class="soundwave-bar"></div>
+                    <div class="soundwave-bar"></div>
+                    <div class="soundwave-bar"></div>
+                    <div class="soundwave-bar"></div>
+                  </div>
+                </div>
+                
+                <!-- Chat Transcript feed -->
+                <div class="sim-log" id="sim-chat-log">
+                  <div class="bubble agent" style="align-self: center; text-align: center; border-radius: 8px;">Select an agent on the left and click the dial button below to start testing.</div>
+                </div>
+                
+                <!-- Interaction Actions -->
+                <div class="sim-actions-panel">
+                  <div class="sim-dialog-options" id="sim-dialog-options-box">
+                    <!-- Dialogue options dynamically populated here during the call simulation -->
+                  </div>
+                  
+                  <button class="sim-control-btn" id="btn-toggle-sim-call" title="Start Call">
+                    <i class="fa-solid fa-phone"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        <!-- ==================== BILLING PANEL ==================== -->
+        <section class="tab-panel" id="panel-billing">
+          <!-- Usage Meter -->
+          <div class="glass-card usage-meter-container">
+            <div class="usage-label">
+              <span style="font-weight: 600;">Monthly Dev Workspace Quota</span>
+              <span id="billing-quota-text" style="color: var(--accent-cyan); font-weight: bold;">420 / 1,000 Call Minutes</span>
+            </div>
+            <div class="meter-track">
+              <div class="meter-fill" id="billing-quota-bar" style="width: 42%;"></div>
+            </div>
+            <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 10px;">Workspace limit resets automatically in 12 days. Local simulation does not count against this quota.</p>
+          </div>
+
+          <!-- Telephony Credentials Configuration Card -->
+          <div class="glass-card" style="margin-top: 24px;">
+            <div class="section-header">
+              <h2>Twilio Telephony Integration Settings</h2>
+            </div>
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 20px; line-height: 1.5;">
+              Connect your Twilio developer keys to test automated text-to-speech calls directly on your phone. To trigger a call, ensure all credentials are valid and click "Trigger Real Call".
+            </p>
+            <form id="telephony-settings-form" onsubmit="return false;">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="telephony-sid">Twilio Account SID</label>
+                  <input type="text" id="telephony-sid" class="form-control" placeholder="ACxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" required>
+                </div>
+                <div class="form-group">
+                  <label for="telephony-token">Twilio Auth Token</label>
+                  <input type="password" id="telephony-token" class="form-control" placeholder="••••••••••••••••••••••••••••••••" required>
+                </div>
+              </div>
+              <div class="form-row" style="margin-top: 16px;">
+                <div class="form-group">
+                  <label for="telephony-from">Twilio Phone Number (Sender)</label>
+                  <input type="text" id="telephony-from" class="form-control" placeholder="+15017122661" required>
+                </div>
+                <div class="form-group">
+                  <label for="telephony-to">Test Destination Phone Number</label>
+                  <input type="text" id="telephony-to" class="form-control" placeholder="+919876543210" required>
+                </div>
+              </div>
+              <div class="form-row" style="margin-top: 16px;">
+                <div class="form-group">
+                  <label for="telephony-webhook">Webhook Tunnel URL (ngrok)</label>
+                  <input type="url" id="telephony-webhook" class="form-control" placeholder="https://xxxx-xxxx.ngrok-free.app" required>
+                </div>
+                <div class="form-group">
+                  <label for="telephony-agent">Active AI Agent for Call</label>
+                  <select id="telephony-agent" class="form-control">
+                    <!-- Populated dynamically in main.js -->
+                  </select>
+                </div>
+              </div>
+              <div class="form-group" style="margin-top: 16px;">
+                <label for="telephony-gemini-key">Gemini API Key (Optional: enables natural LLM-driven voice)</label>
+                <input type="password" id="telephony-gemini-key" class="form-control" placeholder="AIzaSy...">
+              </div>
+              <div class="form-group" style="margin-top: 16px;">
+                <label for="telephony-message">Initial Greeting Script</label>
+                <input type="text" id="telephony-message" class="form-control" placeholder="Hello, thank you for calling..." value="Hello, this is BRAHM AI calling to introduce our company. We specialize in multilingual AI phone agents for automated business communication.">
+              </div>
+              <div style="margin-top: 20px; display: flex; justify-content: flex-end;">
+                <button class="action-btn" id="btn-trigger-real-call">
+                  <i class="fa-solid fa-phone-volume"></i> Trigger Real Test Call
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+        
+      </div>
+    </main>
+    
+  </div>
+  
+  <!-- ==================== LEAD DETAILS MODAL ==================== -->
+  <div class="modal-overlay" id="lead-detail-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modal-lead-name">Customer Lead Details</h3>
+        <button class="modal-close" id="btn-close-modal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-info-grid">
+          <div class="modal-info-box">
+            <span class="modal-info-label">Phone Number</span>
+            <span class="modal-info-val" id="modal-lead-phone">+1 (555) 123-4567</span>
+          </div>
+          <div class="modal-info-box">
+            <span class="modal-info-label">Assigned AI Agent</span>
+            <span class="modal-info-val" id="modal-lead-agent">Dr. Sarah (Clinic Assistant)</span>
+          </div>
+          <div class="modal-info-box">
+            <span class="modal-info-label">Service of Interest</span>
+            <span class="modal-info-val" id="modal-lead-service">Teeth Whitening</span>
+          </div>
+          <div class="modal-info-box">
+            <span class="modal-info-label">Call Sentiment</span>
+            <span class="modal-info-val" id="modal-lead-sentiment">Highly Interested</span>
+          </div>
+        </div>
+        
+        <h4 style="font-size: 0.8rem; font-family: var(--font-display); text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px;">Captured Conversation Log</h4>
+        <div class="modal-transcript" id="modal-lead-transcript">
+          <!-- Dynamic chat transcript loaded here -->
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Toast notifications container -->
+  <div class="toast-container" id="toast-container"></div>
+  
+  <!-- Main Application Script -->
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
